@@ -20,6 +20,21 @@ public class Main {
                 System.out.print("ID: ");
                 String id = scanner.nextLine();
 
+                // ID kontrolü
+                boolean exists = false;
+                for (Student s : students) {
+                    if (s.getId().equals(id)) {
+                        exists = true;
+                        break;
+                    }
+                }
+
+                if (exists) {
+                    System.out.println("❌ Bu ID zaten kayıtlı!\n");
+                    continue;
+                }
+
+
                 System.out.print("İsim: ");
                 String name = scanner.nextLine();
 
@@ -27,11 +42,17 @@ public class Main {
                 System.out.println("Eklendi ✅\n");
 
             } else if (secim == 2) {
-                System.out.println("---- Liste ----");
-                for (Student s : students) {
-                    System.out.println(s);
+
+                if (students.isEmpty()) {
+                    System.out.println("⚠️ Kayıtlı öğrenci yok\n");
+                } else {
+                    System.out.println("---- Liste ----");
+                    for (Student s : students) {
+                        System.out.println(s);
+                    }
+                    System.out.println();
+
                 }
-                System.out.println();
 
             } else if (secim == 3) {
                 System.out.println("Çıkılıyor...");
@@ -39,7 +60,10 @@ public class Main {
 
             } else {
                 System.out.println("Geçersiz seçim!\n");
+
+
             }
+
         }
     }
 }
